@@ -1,0 +1,30 @@
+wrk -t10 -c50 -d15s http://localhost:8080/hello
+Running 15s test @ http://localhost:8080/hello
+  10 threads and 50 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     7.95ms   70.64ms   1.41s    98.62%
+    Req/Sec     5.60k     3.13k   17.70k    80.17%
+  384244 requests in 15.10s, 54.67MB read
+  Socket errors: connect 0, read 0, write 0, timeout 7
+Requests/sec:  25447.27
+Transfer/sec:      3.62MB
+wrk -t10 -c50 -d15s http://localhost:8080/hello
+Running 15s test @ http://localhost:8080/hello
+  10 threads and 50 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     7.59ms   77.61ms   1.42s    98.96%
+    Req/Sec     3.76k     1.27k   10.51k    85.38%
+  384004 requests in 15.02s, 54.64MB read
+  Socket errors: connect 0, read 0, write 0, timeout 8
+Requests/sec:  25562.26
+Transfer/sec:      3.64MB
+wrk -t10 -c50 -d15s http://localhost:8080/hello
+Running 15s test @ http://localhost:8080/hello
+  10 threads and 50 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     4.69ms   52.08ms   1.01s    99.18%
+    Req/Sec     5.62k     3.45k   15.40k    79.71%
+  353948 requests in 15.02s, 50.36MB read
+  Socket errors: connect 0, read 0, write 0, timeout 6
+Requests/sec:  23560.69
+Transfer/sec:      3.35MB

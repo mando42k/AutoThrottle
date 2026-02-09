@@ -1,0 +1,39 @@
+=> ERROR [7/8] RUN javac     -classpath "/usr/local/tomcat/lib/servlet-api.jar:/tmp/ROOT-src/WEB-INF/lib/concurrency-limits-core-0.0.29.jar:/tmp/ROOT-src/WEB-INF/lib/slf4j-api-1.7.36.jar:/tmp/ROOT-src/  0.4s
+------                                                                                                                                                                                                           
+ > [7/8] RUN javac     -classpath "/usr/local/tomcat/lib/servlet-api.jar:/tmp/ROOT-src/WEB-INF/lib/concurrency-limits-core-0.0.29.jar:/tmp/ROOT-src/WEB-INF/lib/slf4j-api-1.7.36.jar:/tmp/ROOT-src/WEB-INF/lib/slf4j-simple-1.7.36.jar"     -d /usr/local/tomcat/webapps/ROOT/WEB-INF/classes     /tmp/ROOT-src/HelloServlet.java     /tmp/ROOT-src/ConcurrencyLimiterFilter.java:                                                
+0.348 /tmp/ROOT-src/ConcurrencyLimiterFilter.java:31: error: incompatible types: Optional<Listener> cannot be converted to Listener
+0.348         Limiter.Listener listener = limiter.acquire(null);
+0.348                                                    ^
+0.350 /tmp/ROOT-src/ConcurrencyLimiterFilter.java:34: error: cannot find symbol
+0.350             ((HttpServletResponse) response).setStatus(HttpServletResponse.SC_TOO_MANY_REQUESTS);
+0.350                                                                           ^
+0.350   symbol:   variable SC_TOO_MANY_REQUESTS
+0.350   location: interface HttpServletResponse
+0.356 /tmp/ROOT-src/ConcurrencyLimiterFilter.java:56: error: cannot find symbol
+0.356             int inflight = vegasLimit.getInflight();
+0.356                                      ^
+0.356   symbol:   method getInflight()
+0.356   location: variable vegasLimit of type VegasLimit
+0.356 /tmp/ROOT-src/ConcurrencyLimiterFilter.java:57: error: cannot find symbol
+0.356             int dropped = vegasLimit.getDropped();
+0.356                                     ^
+0.356   symbol:   method getDropped()
+0.356   location: variable vegasLimit of type VegasLimit
+0.357 /tmp/ROOT-src/ConcurrencyLimiterFilter.java:58: error: cannot find symbol
+0.357             double avgLatency = vegasLimit.getSampleWindow().summary().getMean();
+0.357                                           ^
+0.357   symbol:   method getSampleWindow()
+0.357   location: variable vegasLimit of type VegasLimit
+0.357 /tmp/ROOT-src/ConcurrencyLimiterFilter.java:59: error: cannot find symbol
+0.357             int total = vegasLimit.getSampleWindow().summary().getCount();
+0.357                                   ^
+0.357   symbol:   method getSampleWindow()
+0.357   location: variable vegasLimit of type VegasLimit
+0.357 /tmp/ROOT-src/ConcurrencyLimiterFilter.java:60: error: cannot find symbol
+0.357             int queue = vegasLimit.getQueueSize();
+0.357                                   ^
+0.357   symbol:   method getQueueSize()
+0.357   location: variable vegasLimit of type VegasLimit
+0.360 Note: /tmp/ROOT-src/ConcurrencyLimiterFilter.java uses unchecked or unsafe operations.
+0.360 Note: Recompile with -Xlint:unchecked for details.
+0.360 7 errors
